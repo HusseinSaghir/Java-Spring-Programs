@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:mvc="http://www.springframework.org/schema/mvc"
+       xmlns:tx="http://www.springframework.org/schema/tx"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.springframework.org/schema/context
+       http://www.springframework.org/schema/context/spring-context.xsd
+       http://www.springframework.org/schema/mvc
+       http://www.springframework.org/schema/mvc/spring-mvc.xsd
+       http://www.springframework.org/schema/tx
+       http://www.springframework.org/schema/tx/spring-tx.xsd">
+
+    <!-- Component Scanning -->
+    <context:component-scan base-package="edu.wccnet.hsaghir" />
+
+    <!-- Enable MVC Annotations -->
+    <mvc:annotation-driven />
+
+    <!-- Enable Transaction Management -->
+    <tx:annotation-driven transaction-manager="transactionManager" />
+
+    <!-- View Resolver for JSP -->
+    <bean id="viewResolver" class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+        <property name="prefix" value="/WEB-INF/views/" />
+        <property name="suffix" value=".jsp" />
+    </bean>
+
+    <!-- DataSource Configuration (H2 In-Memory Database) -->
+    <bean id="dataSource" class="com.zaxxer.hikari.HikariDataSource" destroy-method="close">
+        <property name="driverClassName" value="org.h2.Driver" />
+        <property name="jdbcUrl" value="jdbc:h2:mem:pizzadb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE" />
+        <property name="username" value="sa" />
+        <property name="password" value="" />
+    </bean>
+
+    <!-- JPA Entity Manager Factory -->
+    <bean id="entityManagerFactory" class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
+        <property name="dataSource" ref="dataSource" />
+        <property name="packagesToScan" value="edu.wccnet.hsaghir" />
+        <property name="jpaVendorAdapter">
+            <bean class="org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter" />
+        </property>
+        <property name="jpaProperties">
+            <props>
+                <prop key="hibernate.dialect">org.hibernate.dialect.H2Dialect</prop>
+                <prop key="hibernate.hbm2ddl.auto">create-drop</prop>
+                <prop key="hibernate.show_sql">true</prop>
+                <prop key="hibernate.format_sql">true</prop>
+            </props>
+        </property>
+    </bean>
+
+    <!-- Transaction Manager -->
+    <bean id="transactionManager" class="org.springframework.orm.jpa.JpaTransactionManager">
+        <property name="entityManagerFactory" ref="entityManagerFactory" />
+    </bean>
+
+    <!-- Pizza Service Bean -->
+    <bean id="pizzaService" class="edu.wccnet.hsaghir.PizzaService">
+        <property name="stateList">
+            <list>
+                <value>Michigan</value>
+                <value>Ohio</value>
+                <value>Indiana</value>
+                <value>Illinois</value>
+                <value>Wisconsin</value>
+            </list>
+        </property>
+        <property name="sizeList">
+            <list>
+                <value>Small</value>
+                <value>Medium</value>
+                <value>Large</value>
+            </list>
+        </property>
+        <property name="toppingList">
+            <list>
+                <value>Pepperoni</value>
+                <value>Sausage</value>
+                <value>Mushrooms</value>
+                <value>Onions</value>
+                <value>Peppers</value>
+                <value>Olives</value>
+                <value>Cheese</value>
+                <value>Bacon</value>
+            </list>
+        </property>
+    </bean>
+
+</beans>

@@ -1,0 +1,19 @@
+{
+
+"id":1,
+"firstName":"Hussein",
+"lastName":"Saghir",
+"active":true,
+
+"address":	{
+
+	"street": "4800 E Huron River Dr.",
+	"city": "Ann Arbor",
+	"zip": 48105
+
+	},
+
+	"courseList":["CPS261", "CIS282"]
+
+
+}
